@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive high-school Algebra II lessons and practice for quadratic functions.">
+    <title>
+      Quadratic Basics | Quadratic Functions Explorer
+    </title>
+    <link rel="stylesheet" href="shared.css">
+    <script src="shared.js" defer>
+    </script>
+    <!-- defer waits until the HTML is ready and preserves the order of these scripts. graph.js
+         defines the drawing function that index.js calls when the slider moves. -->
+    <script src="graph.js" defer>
+    </script>
+    <script src="index.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Quadratic Functions Explorer homepage">
+          Quadratic Explorer
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html" class="active" aria-current="page">
+            Basics
+          </a>
+          <a href="transformations.html">
+            Transformations
+          </a>
+          <a href="solving.html">
+            Solving
+          </a>
+          <a href="discriminant.html">
+            Discriminant
+          </a>
+          <a href="practice.html">
+            Practice
+          </a>
+          <a href="sources.html">
+            Sources
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <h1>
+          Quadratic Basics
+        </h1>
+        <p class="subtitle">
+          Understand the shape of a parabola and the role of each coefficient in y = ax² + bx + c.
+        </p>
+      </section>
+      <section class="two-column">
+        <article class="card">
+          <h2>
+            What is a quadratic function?
+          </h2>
+          <p>
+            A quadratic function is a function whose highest exponent of x is 2. Its graph is called a
+            <strong>
+              parabola
+            </strong>
+            .
+          </p>
+          <div class="formula">
+            y = ax² + bx + c
+            <span>
+              (a ≠ 0)
+            </span>
+          </div>
+          <div class="learn-list">
+            <p>
+              <strong>
+                a
+              </strong>
+              changes the direction and width of the parabola. Positive a opens up; negative a opens down.
+            </p>
+            <p>
+              <strong>
+                b
+              </strong>
+              helps determine the horizontal position of the vertex.
+            </p>
+            <p>
+              <strong>
+                c
+              </strong>
+              is the y-intercept, where x = 0.
+            </p>
+          </div>
+          <div class="callout">
+            <strong>
+              Example:
+            </strong>
+            For y = x² − 4, the vertex is (0, −4) and the parabola opens upward.
+          </div>
+        </article>
+        <article class="card graph-card">
+          <div class="card-topline">
+            <h2>
+              Try it: change a
+            </h2>
+          </div>
+          <!-- The for attribute connects this label to the slider with the same id. The number has
+               its own id so JavaScript can update it without replacing the label. -->
+          <label class="field-label" for="basics-a">
+            Coefficient a:
+            <strong id="basics-a-value">
+              1
+            </strong>
+          </label>
+          <!-- A range input is a slider. Each step changes a by one and sends an input event.
+               index.js reads the new number, skips zero and redraws the parabola. -->
+          <input type="range" id="basics-a" min="-3" max="3" value="1" step="1" aria-describedby="basics-note">
+          <p class="helper" id="basics-note">
+            Move the slider to see how the direction and width change. (Zero is skipped.)
+          </p>
+          <!-- A canvas is a drawing surface. graph.js paints the curve onto it, and the paragraph
+               below describes the same graph in words. -->
+          <canvas id="basics-graph" class="graph" role="img" aria-label="Coordinate graph of the quadratic function">
+          </canvas>
+          <p class="graph-description" id="basics-description" aria-live="polite">
+          </p>
+        </article>
+      </section>
+      <section class="card slim-card">
+        <div class="card-topline">
+          <h2>
+            Key vocabulary
+          </h2>
+        </div>
+        <div class="mini-grid">
+          <div>
+            <h3>
+              Vertex
+            </h3>
+            <p>
+              The highest or lowest point.
+            </p>
+          </div>
+          <div>
+            <h3>
+              Axis of symmetry
+            </h3>
+            <p>
+              A vertical line through the vertex.
+            </p>
+          </div>
+          <div>
+            <h3>
+              Intercept
+            </h3>
+            <p>
+              A point where the graph crosses an axis.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="page-actions">
+        <span>
+          Next: See how a parabola moves.
+        </span>
+        <a class="btn" href="transformations.html">
+          Go to transformations →
+        </a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Quadratic Functions Explorer • Algebra II
+        </span>
+        <span>
+          Made with HTML, CSS
+          &amp;
+          JavaScript
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

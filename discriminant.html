@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive high-school Algebra II lessons and practice for quadratic functions.">
+    <title>
+      The Discriminant | Quadratic Functions Explorer
+    </title>
+    <link rel="stylesheet" href="shared.css">
+    <script src="shared.js" defer>
+    </script>
+    <script src="graph.js" defer>
+    </script>
+    <script src="discriminant.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Quadratic Functions Explorer homepage">
+          Quadratic Explorer
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">
+            Basics
+          </a>
+          <a href="transformations.html">
+            Transformations
+          </a>
+          <a href="solving.html">
+            Solving
+          </a>
+          <a href="discriminant.html" class="active" aria-current="page">
+            Discriminant
+          </a>
+          <a href="practice.html">
+            Practice
+          </a>
+          <a href="sources.html">
+            Sources
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <h1>
+          The Discriminant
+        </h1>
+        <p class="subtitle">
+          Learn a new shortcut: predict how many real roots an equation has without solving for x.
+        </p>
+      </section>
+      <section class="two-column">
+        <article class="card">
+          <h2>
+            What is the discriminant?
+          </h2>
+          <p>
+            The
+            <strong>
+              discriminant
+            </strong>
+            is the expression inside the square root of the quadratic formula.
+          </p>
+          <div class="formula">
+            Δ = b² − 4ac
+          </div>
+          <div class="learn-list">
+            <p>
+              <strong>
+                Δ
+                &gt;
+                0:
+              </strong>
+              Two different real roots (graph crosses the x-axis twice).
+            </p>
+            <p>
+              <strong>
+                Δ = 0:
+              </strong>
+              One repeated real root (graph touches the x-axis).
+            </p>
+            <p>
+              <strong>
+                Δ
+                &lt;
+                0:
+              </strong>
+              No real roots (graph does not cross the x-axis).
+            </p>
+          </div>
+          <div class="callout">
+            <strong>
+              Example:
+            </strong>
+            For x² + 2x + 5 = 0, Δ = 2² − 4(1)(5) = −16. Therefore it has no real roots.
+          </div>
+          <h3>
+            Why this matters
+          </h3>
+          <p>
+            It allows you to check how many real solutions exist
+            <em>
+              before
+            </em>
+            doing the full quadratic formula calculation.
+          </p>
+        </article>
+        <article class="card graph-card">
+          <div class="card-topline">
+            <h2>
+              Predict roots visually
+            </h2>
+          </div>
+          <p>
+            Keep a = 1. Change b and c to see how Δ affects the graph.
+          </p>
+          <label class="field-label" for="delta-b">
+            b:
+            <strong id="delta-b-value">
+              0
+            </strong>
+          </label>
+          <!-- A range input limits b to whole numbers from −6 through 6. Moving either coefficient
+               slider makes discriminant.js recalculate b² − 4ac with a fixed at 1. -->
+          <input id="delta-b" type="range" min="-6" max="6" step="1" value="0">
+          <label class="field-label" for="delta-c">
+            c:
+            <strong id="delta-c-value">
+              -4
+            </strong>
+          </label>
+          <input id="delta-c" type="range" min="-5" max="5" step="1" value="-4">
+          <!-- An id gives a single element a name JavaScript can look up. The script replaces this
+               starting calculation with the current discriminant and real-root count. -->
+          <div id="delta-output" class="small-formula">
+            Δ = 16 → two real roots
+          </div>
+          <!-- This canvas is the drawing surface for the same coefficients used in the calculation
+               above. Its x-axis crossings show the real roots. -->
+          <canvas id="delta-graph" class="graph" role="img" aria-label="Parabola illustrating the number of real roots">
+          </canvas>
+          <p id="delta-description" class="graph-description" aria-live="polite">
+          </p>
+        </article>
+      </section>
+      <div class="page-actions">
+        <span>
+          All four lessons completed?
+        </span>
+        <a class="btn" href="practice.html">
+          Start practice quiz →
+        </a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Quadratic Functions Explorer • Algebra II
+        </span>
+        <span>
+          Made with HTML, CSS
+          &amp;
+          JavaScript
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

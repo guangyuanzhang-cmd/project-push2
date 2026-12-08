@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive high-school Algebra II lessons and practice for quadratic functions.">
+    <title>
+      Solving Quadratic Equations | Quadratic Functions Explorer
+    </title>
+    <link rel="stylesheet" href="shared.css">
+    <script src="shared.js" defer>
+    </script>
+    <script src="solving.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Quadratic Functions Explorer homepage">
+          Quadratic Explorer
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">
+            Basics
+          </a>
+          <a href="transformations.html">
+            Transformations
+          </a>
+          <a href="solving.html" class="active" aria-current="page">
+            Solving
+          </a>
+          <a href="discriminant.html">
+            Discriminant
+          </a>
+          <a href="practice.html">
+            Practice
+          </a>
+          <a href="sources.html">
+            Sources
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <h1>
+          Solving Quadratic Equations
+        </h1>
+        <p class="subtitle">
+          Learn the quadratic formula manually, then check your work with an interactive calculator.
+        </p>
+      </section>
+      <section class="two-column">
+        <article class="card">
+          <h2>
+            How do you find the roots?
+          </h2>
+          <p>
+            A
+            <strong>
+              root
+            </strong>
+            is an x-value that makes y = 0. To solve, set ax² + bx + c = 0.
+          </p>
+          <div class="formula">
+            x = (−b ± √(b² − 4ac)) / (2a)
+          </div>
+          <h3>
+            Manual example
+          </h3>
+          <ol class="steps">
+            <li>
+              Start with x² − 5x + 6 = 0.
+            </li>
+            <li>
+              Identify a = 1, b = −5, c = 6.
+            </li>
+            <li>
+              Calculate b² − 4ac = 25 − 24 = 1.
+            </li>
+            <li>
+              Substitute: x = (5 ± √1) / 2.
+            </li>
+            <li>
+              Solutions:
+              <strong>
+                x = 3 or x = 2
+              </strong>
+              .
+            </li>
+          </ol>
+          <div class="callout">
+            <strong>
+              Another method:
+            </strong>
+            This example also factors as (x − 2)(x − 3) = 0, giving the same roots.
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-topline">
+            <h2>
+              Check your solution
+            </h2>
+          </div>
+          <p>
+            Enter the coefficients. The tool will show the calculation steps.
+          </p>
+          <!-- A form groups the three coefficients into one submission. Clicking Show solution or
+               pressing Enter in a field triggers the submit handler in solving.js. -->
+          <form id="solver-form">
+            <div class="input-grid">
+              <div>
+                <label for="solver-a">
+                  a
+                </label>
+                <!-- All three coefficients use required number fields. step="any" accepts decimals.
+                     The script also checks that a is nonzero before dividing by 2a. -->
+                <input id="solver-a" type="number" step="any" value="1" required>
+              </div>
+              <div>
+                <label for="solver-b">
+                  b
+                </label>
+                <input id="solver-b" type="number" step="any" value="-5" required>
+              </div>
+              <div>
+                <label for="solver-c">
+                  c
+                </label>
+                <input id="solver-c" type="number" step="any" value="6" required>
+              </div>
+            </div>
+            <button class="btn" type="submit">
+              Show solution
+            </button>
+          </form>
+          <!-- JavaScript puts the solution steps or an error in this box. aria-live="polite" lets a
+               screen reader announce new text while the user stays in the form. -->
+          <div id="solver-result" class="result-box" aria-live="polite">
+            <p>
+              Enter a, b, and c, then select
+              <strong>
+                Show solution
+              </strong>
+              .
+            </p>
+          </div>
+        </article>
+      </section>
+      <div class="page-actions">
+        <span>
+          Next: Predict the number of real roots.
+        </span>
+        <a class="btn" href="discriminant.html">
+          Learn the discriminant →
+        </a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Quadratic Functions Explorer • Algebra II
+        </span>
+        <span>
+          Made with HTML, CSS
+          &amp;
+          JavaScript
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

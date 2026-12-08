@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive high-school Algebra II lessons and practice for quadratic functions.">
+    <title>
+      Graph Transformations | Quadratic Functions Explorer
+    </title>
+    <link rel="stylesheet" href="shared.css">
+    <script src="shared.js" defer>
+    </script>
+    <script src="graph.js" defer>
+    </script>
+    <script src="transformation.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Quadratic Functions Explorer homepage">
+          Quadratic Explorer
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">
+            Basics
+          </a>
+          <a href="transformations.html" class="active" aria-current="page">
+            Transformations
+          </a>
+          <a href="solving.html">
+            Solving
+          </a>
+          <a href="discriminant.html">
+            Discriminant
+          </a>
+          <a href="practice.html">
+            Practice
+          </a>
+          <a href="sources.html">
+            Sources
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <h1>
+          Graph Transformations
+        </h1>
+        <p class="subtitle">
+          Use vertex form and sliders to move, reflect, and stretch a parabola.
+        </p>
+      </section>
+      <section class="two-column">
+        <article class="card">
+          <h2>
+            Vertex form
+          </h2>
+          <div class="formula">
+            y = a(x − h)² + k
+          </div>
+          <p>
+            This form makes the vertex easy to find:
+            <strong>
+              (h, k)
+            </strong>
+            .
+          </p>
+          <div class="learn-list">
+            <p>
+              <strong>
+                h
+              </strong>
+              moves the graph left or right. Positive h moves right.
+            </p>
+            <p>
+              <strong>
+                k
+              </strong>
+              moves the graph up or down. Positive k moves up.
+            </p>
+            <p>
+              <strong>
+                a
+              </strong>
+              controls width and direction. A larger |a| makes a narrower parabola.
+            </p>
+          </div>
+          <div class="callout">
+            <strong>
+              Manual example:
+            </strong>
+            y = 2(x − 3)² + 1 has vertex (3, 1), opens up, and is narrower than y = x².
+          </div>
+          <h3>
+            Try this question
+          </h3>
+          <p>
+            What is the vertex of y = (x + 2)² − 4?
+          </p>
+          <!-- details is an expandable panel. Its summary is the clickable caption that opens or
+               closes the worked answer. -->
+          <details>
+            <summary>
+              Show answer
+            </summary>
+            <p>
+              The vertex is
+              <strong>
+                (−2, −4)
+              </strong>
+              because h = −2 and k = −4.
+            </p>
+          </details>
+        </article>
+        <article class="card graph-card">
+          <div class="card-topline">
+            <h2>
+              Move the graph
+            </h2>
+          </div>
+          <label class="field-label" for="shift-a">
+            Stretch factor |a|:
+            <strong id="shift-a-value">
+              1
+            </strong>
+          </label>
+          <!-- This slider supplies the size of a. step="0.5" permits half steps. The next two
+               sliders supply h and k, the coordinates of the vertex. -->
+          <input type="range" id="shift-a" min="0.5" max="3" step="0.5" value="1">
+          <label class="field-label" for="shift-h">
+            Horizontal shift h:
+            <strong id="shift-h-value">
+              0
+            </strong>
+          </label>
+          <input type="range" id="shift-h" min="-4" max="4" step="1" value="0">
+          <label class="field-label" for="shift-k">
+            Vertical shift k:
+            <strong id="shift-k-value">
+              0
+            </strong>
+          </label>
+          <input type="range" id="shift-k" min="-4" max="4" step="1" value="0">
+          <label class="checkbox-line">
+            <!-- A checkbox stores a yes-or-no choice. When it is checked, transformation.js makes a
+                 negative and the parabola opens downward. -->
+            <input type="checkbox" id="shift-flip">
+            Reflect over the x-axis (negative a)
+          </label>
+          <div class="small-formula" id="shift-equation">
+            y = 1(x − 0)² + 0
+          </div>
+          <canvas id="transform-graph" class="graph" role="img" aria-label="Interactive graph showing quadratic transformations">
+          </canvas>
+          <!-- aria-live="polite" marks text that a screen reader can announce at its next pause.
+               Moving a control updates this description along with the drawing. -->
+          <p id="shift-description" class="graph-description" aria-live="polite">
+          </p>
+        </article>
+      </section>
+      <div class="page-actions">
+        <span>
+          Next: Solve quadratic equations.
+        </span>
+        <a class="btn" href="solving.html">
+          Go to solving →
+        </a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Quadratic Functions Explorer • Algebra II
+        </span>
+        <span>
+          Made with HTML, CSS
+          &amp;
+          JavaScript
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

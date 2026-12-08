@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive high-school Algebra II lessons and practice for quadratic functions.">
+    <title>
+      Practice Quiz | Quadratic Functions Explorer
+    </title>
+    <link rel="stylesheet" href="shared.css">
+    <script src="shared.js" defer>
+    </script>
+    <script src="practice.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Quadratic Functions Explorer homepage">
+          Quadratic Explorer
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">
+            Basics
+          </a>
+          <a href="transformations.html">
+            Transformations
+          </a>
+          <a href="solving.html">
+            Solving
+          </a>
+          <a href="discriminant.html">
+            Discriminant
+          </a>
+          <a href="practice.html" class="active" aria-current="page">
+            Practice
+          </a>
+          <a href="sources.html">
+            Sources
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <h1>
+          Practice Quiz
+        </h1>
+        <p class="subtitle">
+          Answer questions about coefficients, vertices, the quadratic formula, and the discriminant.
+        </p>
+      </section>
+      <section class="quiz-layout">
+        <article class="card quiz-card">
+          <div class="card-topline">
+            <h2>
+              Quadratic Functions Challenge
+            </h2>
+          </div>
+          <p class="helper">
+            Each question has one correct answer. Select an option and check your work to get an explanation.
+          </p>
+          <div class="quiz-meta">
+            <span id="quiz-progress">
+              Question 1 of 8
+            </span>
+            <span id="quiz-score">
+              Score: 0
+            </span>
+          </div>
+          <!-- The outer div is the full track. JavaScript changes the width of the inner fill, so
+               reaching question 4 of 8 fills half the bar. -->
+          <div class="progress-track">
+            <div id="quiz-bar" class="progress-fill">
+            </div>
+          </div>
+          <p id="quiz-type" class="eyebrow">
+            Basics
+          </p>
+          <h3 id="quiz-question">
+            Loading a question...
+          </h3>
+          <!-- This group starts empty. practice.js creates a button for each answer in the current
+               question and inserts it here. aria-label names the group for a screen reader. -->
+          <div id="quiz-options" class="quiz-options" role="group" aria-label="Answer choices">
+          </div>
+          <!-- This live region holds the grading result. After Check answer, the script inserts the
+               verdict and the explanation for the selected question. -->
+          <div id="quiz-feedback" aria-live="polite">
+          </div>
+          <!-- disabled keeps Check answer visible but inactive until a choice is made. hidden keeps
+               Next and Try again out of view until grading reveals the appropriate button. -->
+          <div class="quiz-buttons">
+            <button id="quiz-check" class="btn" type="button" disabled>
+              Check answer
+            </button>
+            <button id="quiz-next" class="btn btn-outline" type="button" hidden>
+              Next question →
+            </button>
+            <button id="quiz-restart" class="btn btn-outline" type="button" hidden>
+              Try again
+            </button>
+          </div>
+        </article>
+        <aside class="card tip-card">
+          <h2>
+            Study checklist
+          </h2>
+          <div class="checklist">
+            <p>
+              ✓ Recognize a parabola
+            </p>
+            <p>
+              ✓ Identify a, b, and c
+            </p>
+            <p>
+              ✓ Find a vertex from vertex form
+            </p>
+            <p>
+              ✓ Apply the quadratic formula
+            </p>
+            <p>
+              ✓ Count real roots using Δ
+            </p>
+          </div>
+          <div class="callout">
+            <strong>
+              Need a refresher?
+            </strong>
+            <p>
+              Go back to the teaching pages at the top, then return to this quiz.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Quadratic Functions Explorer • Algebra II
+        </span>
+        <span>
+          Made with HTML, CSS
+          &amp;
+          JavaScript
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
